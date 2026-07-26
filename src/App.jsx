@@ -1,16 +1,25 @@
-import { ArrowRight, Award, ExternalLink, Github, Instagram, Linkedin, Menu, X, Youtube, Zap } from 'lucide-react';
+import { ArrowUpRight, Github, Linkedin, Mail, Menu, X, Download } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
-export default function Portfolio() {
+export default function ModernRimaPortfolio() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrollY, setScrollY] = useState(0);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [activeTab, setActiveTab] = useState('all');
+  const [lightboxItem, setLightboxItem] = useState(null); // { image, title, subtitle }
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Close lightbox on Escape
+  useEffect(() => {
+    const handleKey = (e) => {
+      if (e.key === 'Escape') setLightboxItem(null);
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
   }, []);
 
   const scrollToSection = (id) => {
@@ -19,185 +28,218 @@ export default function Portfolio() {
     setIsMenuOpen(false);
   };
 
-  const handleFormChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+  // ---- IMAGE-BACKED CONTENT ----
+  // Everything below points at real files in /public. If a file 404s, the
+  // onError handler on <ImageTile> swaps it for the emoji fallback, so a
+  // wrong path shows up as an obvious placeholder instead of a broken icon.
+
+  const profilePhoto = '/images/profile-photo.jpg';
+
+  // Design Works — add more entries here any time; each just needs a path
+  // under /public/design-works/
+  const designWorks = [
+    { title: 'YouTube Thumbnail 1', category: 'Social Media Design', icon: '📹', image: '/design-works/youtube-thumbnail-1.png' },
+    { title: 'YouTube Thumbnail 2', category: 'Content Design', icon: '📹', image: '/design-works/youtube-thumbnail-2.png' },
+    { title: 'YouTube Thumbnail 3', category: 'Graphic Design', icon: '📹', image: '/design-works/youtube-thumbnail-3.png' },
+    { title: 'YouTube Thumbnail 4', category: 'Visual Design', icon: '📹', image: '/design-works/youtube-thumbnail-4.png' },
+    { title: 'YouTube Thumbnail 5', category: 'Thumbnail Design', icon: '📹', image: '/design-works/youtube-thumbnail-5.png' },
+    { title: 'Dental Clinic Branding', category: 'Logo Design', icon: '🦷', image: '/design-works/dental-clinic-branding.png' },
+  ];
+
+  // Extra photos that don't fit projects/certs/design — volunteering, events,
+  // behind-the-scenes, etc. Add more objects here as you post new ones.
+  const gallery = [
+    { title: 'Volunteer Work', subtitle: 'ETTIS 2026', icon: '🤝', image: '/images/ettis-2026-volunteer.jpg' },
+  ];
+
+  const projects = [
+    {
+      title: 'JobConnect',
+      subtitle: 'AI Powered Job Recommendation Platform',
+      description: 'Full-stack placement platform connecting students with recruiters with intelligent recommendations.',
+      techStack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Socket.io'],
+      github: 'https://github.com/Rima-Kalita/JobConnect',
+      live: '#',
+      icon: '🎯'
+    },
+    {
+      title: 'DesignVault',
+      subtitle: 'Freelance Designer Marketplace',
+      description: 'Digital marketplace connecting freelance designers with clients for project collaborations.',
+      techStack: ['React.js', 'Node.js', 'Express.js', 'MongoDB'],
+      github: 'https://github.com/Rima-Kalita/DesignVault',
+      live: '#',
+      icon: '🎨'
+    },
+    {
+      title: 'ParkEase',
+      subtitle: 'Smart Parking Real-Time System',
+      description: 'Real-time parking system with instant availability updates and efficient space allocation.',
+      techStack: ['HTML', 'CSS', 'JavaScript', 'Node.js'],
+      github: 'https://github.com/Rima-Kalita/parkease',
+      live: 'https://parkease-frontend-c5ff.onrender.com/',
+      icon: '🅿️'
+    },
+    {
+      title: 'Meter Reading Management',
+      subtitle: 'Desktop Electricity Management',
+      description: 'Automated meter reading system for efficient consumer record management.',
+      techStack: ['Java', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
+      github: '#',
+      live: '#',
+      icon: '⚡'
+    }
+  ];
+
+  const experience = [
+    {
+      role: 'Full Stack Developer Intern',
+      company: 'Primeor Solutions',
+      period: 'Jun 2026 - Jul 2026',
+      icon: '💻',
+      type: 'Development',
+      achievements: [
+        'Developed responsive web interfaces using React.js',
+        'Worked on REST API integration and backend development',
+        'Collaborated with developers using Git and GitHub',
+        'Followed Agile development practices'
+      ]
+    },
+    {
+      role: 'Freelance Graphic Designer',
+      company: 'Self-Employed',
+      period: 'Jan 2023 - Dec 2024 | Currently Inactive',
+      icon: '🎨',
+      type: 'Design',
+      achievements: [
+        '15+ logo designs and brand identities created',
+        'Expertise in brand strategy and visual identity',
+        'Created cohesive design systems for startups',
+        'Portfolio showcased in Design Works section below'
+      ]
+    },
+    {
+      role: 'Web Developer Intern',
+      company: 'Assam Power Distribution Company',
+      period: 'Aug 2023 - Nov 2023',
+      icon: '⚡',
+      type: 'Development',
+      achievements: [
+        'Architected system improving efficiency by 60%',
+        'Optimized SQL queries reducing execution time by 35%',
+        'Developed responsive system with thousands of daily transactions',
+        'Implemented optimized database design'
+      ]
+    },
+    {
+      role: 'Placement Coordinator',
+      company: 'C-DAC, Noida',
+      period: 'Jan 2025 - Present',
+      icon: '👥',
+      type: 'Coordination',
+      achievements: [
+        'Engineered data management system for 140+ students',
+        'Optimized workflows reducing manual effort by 45%',
+        'Coordinated operations achieving 92% coordination efficiency',
+        'Maintained zero data integrity issues'
+      ]
+    }
+  ];
+
+  const skills = {
+    'Languages': ['Java', 'JavaScript (ES6+)', 'C++', 'SQL', 'HTML5', 'CSS3'],
+    'Frontend': ['React.js', 'Tailwind CSS', 'Bootstrap', 'Responsive Design'],
+    'Backend': ['Node.js', 'Express.js', 'REST APIs', 'JWT Authentication'],
+    'Database': ['MongoDB', 'MySQL'],
+    'Tools': ['Git', 'GitHub', 'VS Code', 'npm', 'Vercel', 'Render'],
+    'Design': ['Logo Design', 'Brand Identity', 'UI/UX Concepts', 'Adobe Suite'],
+    'Currently Learning': ['Data Structures & Algorithms (Java)', 'System Design']
   };
+
+  // Note: fixed "ctf" cert to point at ctf.jpeg — that's the real filename
+  // in your public/certificates folder (the others are all .jpg).
+  const certifications = [
+    { icon: '🏅', title: 'HackerRank SQL', subtitle: 'Advanced Certification', date: 'May 2026', image: '/certificates/hackerrank-sql-certification.jpg' },
+    { icon: '☁️', title: 'AWS with AI', subtitle: 'Cloud & AI Skills', date: 'Unstop Platform', image: '/certificates/aws-ai-certification.jpg' },
+    { icon: '📜', title: 'Primeor Internship', subtitle: 'Web Developer', date: 'Jun-Jul 2026', image: '/certificates/primeor-internship-certificate.jpg' },
+    { icon: '💼', title: 'Letter of Recommendation', subtitle: 'Primeor CEO', date: 'July 2026', image: '/certificates/primeor-letter-of-recommendation.jpg' },
+    { icon: '⚡', title: 'APDCL Project', subtitle: 'Meter Management', date: 'Nov 2023', image: '/certificates/apdcl-meter-reading-certificate.jpg' },
+    { icon: '🥉', title: 'CTF Hackathon', subtitle: '3rd Prize Winner', date: 'Jan 2026', image: '/certificates/ctf-hackathon-certificate.jpg' }
+  ];
 
   const handleFormSubmit = (e) => {
     e.preventDefault();
-    const mailtoLink = `mailto:rimakalita345@gmail.com?subject=Portfolio Contact&body=${encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+    const mailtoLink = `mailto:rimakalita345@gmail.com?subject=Portfolio Contact from ${formData.name}&body=${encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
     )}`;
     window.location.href = mailtoLink;
     setFormData({ name: '', email: '', message: '' });
   };
 
-  const projects = [
-    {
-      id: 1,
-      title: 'JobConnect',
-      subtitle: 'Distributed Job Recommendation System',
-      description: 'Engineered a distributed recommendation algorithm matching 500+ concurrent jobs with 87% accuracy using weighted scoring. Optimized MongoDB queries to sub-100ms response times.',
-      tech: ['Node.js', 'MongoDB', 'Socket.io', 'JWT', 'Distributed Systems'],
-      features: [
-        'Real-time Socket.io system managing 100+ concurrent connections',
-        'Sub-100ms response times with optimized indexing',
-        'High-volume concurrent request handling',
-        '87% accuracy recommendation algorithm',
-      ],
-      metrics: '500+ Jobs | 100+ Concurrent Users | 87% Accuracy',
-      github: 'https://github.com/Rima-Kalita',
-      color: 'from-blue-500 to-cyan-500',
-      icon: '🔗',
-    },
-    {
-      id: 2,
-      title: 'DesignVault',
-      subtitle: 'Designer Marketplace Platform',
-      description: 'Built a scalable marketplace connecting 50+ service providers with 200+ clients. Integrated Stripe payment processing with secure escrow system and real-time messaging.',
-      tech: ['React.js', 'Node.js', 'MongoDB', 'Stripe', 'Socket.io'],
-      features: [
-        'Stripe payment processing with webhook verification',
-        'Real-time messaging with Socket.io',
-        '98/100 Lighthouse performance score',
-        'Secure escrow system for transactions',
-      ],
-      metrics: '50+ Providers | 200+ Clients | 98/100 Performance',
-      github: 'https://github.com/Rima-Kalita',
-      color: 'from-purple-500 to-pink-500',
-      icon: '🎨',
-    },
-    {
-      id: 3,
-      title: 'ParkEase',
-      subtitle: 'Smart Parking Real-Time System',
-      description: 'Developed a real-time parking system with instant availability updates, responsive architecture, and optimized space allocation algorithms.',
-      tech: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'Real-time Updates'],
-      features: [
-        'Real-time parking availability updates',
-        'Optimized space allocation algorithms',
-        'Responsive architecture design',
-        'Instant search efficiency',
-      ],
-      metrics: 'Real-time Updates | Optimized Search | Responsive Design',
-      github: 'https://github.com/Rima-Kalita',
-      color: 'from-green-500 to-emerald-500',
-      icon: '🅿️',
-    },
-  ];
-
-  const skills = {
-    'Languages': ['Java', 'JavaScript', 'C++', 'Python', 'SQL', 'HTML/CSS'],
-    'Frontend': ['React.js', 'Vite', 'Tailwind CSS', 'Socket.io (Client)', 'Responsive Design'],
-    'Backend': ['Node.js', 'Express.js', 'MongoDB', 'Socket.io (Server)', 'JWT Authentication', 'Stripe API'],
-    'Core Competencies': ['Data Structures', 'Algorithms', 'Distributed Systems', 'System Design', 'Database Optimization', 'Performance Tuning'],
-    'Tools & Platforms': ['Git', 'GitHub', 'VS Code', 'MongoDB Atlas', 'Vercel', 'Railway', 'Postman'],
+  // Reusable image tile: shows the real image, falls back to the emoji
+  // if the file is missing or fails to load.
+  const ImageTile = ({ src, icon, alt, className = '' }) => {
+    const [errored, setErrored] = useState(false);
+    if (errored || !src) {
+      return (
+        <div className={`w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900 ${className}`}>
+          <span className="text-6xl">{icon}</span>
+        </div>
+      );
+    }
+    return (
+      <img
+        src={src}
+        alt={alt}
+        onError={() => setErrored(true)}
+        className={`w-full h-full object-cover ${className}`}
+      />
+    );
   };
 
-  const experience = [
-    {
-      role: 'Placement Coordinator',
-      company: 'C-DAC, Noida',
-      period: 'Jan 2025 - Present',
-      type: 'Current Role',
-      highlights: [
-        'Engineered data management system for 140+ students',
-        'Optimized workflows reducing manual effort by 45%',
-        'Coordinated with 5+ companies achieving 92% efficiency',
-        'Zero data integrity issues maintained',
-      ],
-    },
-    {
-      role: 'Web Developer Intern',
-      company: 'Assam Power Distribution Company Limited',
-      period: 'Aug 2023 - Nov 2023',
-      type: 'Professional',
-      highlights: [
-        'Architected Meter Reading Management System',
-        'Improved efficiency by 60% through optimization',
-        'Reduced SQL query execution time by 35%',
-        'Supported thousands of daily transactions',
-      ],
-    },
-    {
-      role: 'Freelance Full-Stack Developer',
-      company: 'Self-Employed',
-      period: '2024 - 2025',
-      type: 'Freelance',
-      highlights: [
-        'Designed professional logos and brand systems',
-        'Developed responsive websites for 5+ clients',
-        'Integrated design mockups with full-stack implementation',
-        'Worked as Graphic Designer for multiple industries',
-      ],
-    },
-  ];
-
-  const stats = [
-    { label: 'Projects Built', value: '3+', icon: '🚀' },
-    { label: 'Clients Satisfied', value: '5+', icon: '😊' },
-    { label: '1st Year CGPA', value: '8.24', icon: '📚' },
-    { label: 'Concurrent Users', value: '500+', icon: '👥' },
-  ];
-
-  const certifications = [
-    { title: '3rd Place - CTF Hackathon', org: 'C-DAC & IIT Roorkee', date: 'Jan 2026', category: 'Network Security' },
-    { title: 'HackerRank SQL Certification', org: 'HackerRank', date: '2024', category: 'Database Optimization' },
-  ];
-
-  const socials = [
-    { icon: Youtube, label: 'YouTube', link: 'https://youtube.com/@unscripted_with_rim', handle: 'Unscripted_with_Rim' },
-    { icon: Instagram, label: 'Instagram', link: 'https://instagram.com/kalopsia.rim_', handle: '@kalopsia.rim_' },
-    { icon: Github, label: 'GitHub', link: 'https://github.com/Rima-Kalita', handle: 'Rima-Kalita' },
-    { icon: Linkedin, label: 'LinkedIn', link: 'https://linkedin.com/in/rima-kalita-241414221', handle: 'rima-kalita' },
-  ];
-
   return (
-    <div className="bg-gradient-to-br from-slate-950 via-slate-900 to-black text-slate-100 min-h-screen overflow-hidden">
-      {/* Animated Background */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/20 rounded-full mix-blend-screen filter blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full mix-blend-screen filter blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
-        <div className="absolute top-1/2 right-0 w-96 h-96 bg-cyan-500/20 rounded-full mix-blend-screen filter blur-3xl animate-pulse" style={{ animationDelay: '4s' }}></div>
+    <div className="bg-black text-white min-h-screen" style={{ backgroundColor: '#0a0e27' }}>
+      {/* Animated gradient background */}
+      <div className="fixed inset-0 -z-10">
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-black"></div>
+        <div className="absolute top-20 left-10 w-80 h-80 bg-cyan-500/5 rounded-full filter blur-3xl opacity-30"></div>
+        <div className="absolute bottom-20 right-10 w-80 h-80 bg-blue-500/5 rounded-full filter blur-3xl opacity-30"></div>
+        <div className="absolute top-1/2 left-1/2 w-96 h-96 bg-purple-500/3 rounded-full filter blur-3xl opacity-20"></div>
       </div>
 
-      {/* Navigation */}
-      <nav className="fixed top-0 w-full z-50 backdrop-blur-md bg-slate-950/80 border-b border-slate-800/50">
+      {/* Modern Navbar */}
+      <nav className="fixed top-0 w-full z-50 backdrop-blur-lg bg-black/40 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="relative">
-              <div className="text-2xl bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 bg-clip-text text-transparent font-black">RK</div>
-              <div className="absolute -bottom-1 left-0 w-full h-1 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full scale-x-75"></div>
+          <div className="flex justify-between items-center h-20">
+            <div className="text-3xl font-black bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">
+              RK.
             </div>
 
-            {/* Desktop Menu */}
             <div className="hidden md:flex gap-8">
-              {['home', 'about', 'projects', 'skills', 'experience', 'contact'].map((item) => (
+              {['home', 'about', 'design', 'projects', 'skills', 'experience', 'certificates', 'gallery', 'contact'].map((item) => (
                 <button
                   key={item}
                   onClick={() => scrollToSection(item)}
-                  className="capitalize text-slate-300 hover:text-blue-400 transition-all duration-300 text-sm font-semibold relative group"
+                  className="capitalize text-slate-300 hover:text-cyan-400 transition-all duration-300 font-medium text-sm relative group"
                 >
                   {item}
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-400 to-purple-500 group-hover:w-full transition-all duration-300"></span>
+                  <span className="absolute -bottom-2 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-blue-500 group-hover:w-full transition-all duration-300"></span>
                 </button>
               ))}
             </div>
 
-            {/* Mobile Menu Button */}
             <button className="md:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
           </div>
 
-          {/* Mobile Menu */}
           {isMenuOpen && (
-            <div className="md:hidden pb-4 border-t border-slate-800 space-y-2">
-              {['home', 'about', 'projects', 'skills', 'experience', 'contact'].map((item) => (
+            <div className="md:hidden pb-6 flex flex-col gap-4">
+              {['home', 'about', 'design', 'projects', 'skills', 'experience', 'certificates', 'gallery', 'contact'].map((item) => (
                 <button
                   key={item}
                   onClick={() => scrollToSection(item)}
-                  className="block w-full text-left capitalize py-2 px-2 text-slate-300 hover:text-blue-400 hover:bg-blue-500/10 rounded-lg transition-all duration-300 text-sm font-medium"
+                  className="capitalize text-left text-slate-300 hover:text-cyan-400 transition-colors font-medium text-sm"
                 >
                   {item}
                 </button>
@@ -208,429 +250,433 @@ export default function Portfolio() {
       </nav>
 
       {/* Hero Section */}
-      <section id="home" className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left Content */}
-          <div className="space-y-8">
-            {/* Animated Badge */}
-            <div className="inline-block">
-              <div className="bg-blue-500/20 border border-blue-500/50 rounded-full px-4 py-2 flex items-center gap-2 backdrop-blur-sm">
-                <span className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
-                <span className="text-sm text-blue-300 font-medium">2nd Year MCA @ C-DAC Noida • SDE1 Ready</span>
+      <section id="home" className="min-h-screen flex items-center justify-center pt-20 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="space-y-8" style={{ opacity: Math.max(0, 1 - scrollY / 600) }}>
+              <div className="space-y-4">
+                <p className="text-cyan-400 font-semibold text-sm tracking-widest uppercase">Welcome to my portfolio</p>
+
+                <h1 className="text-6xl md:text-7xl font-black leading-tight">
+                  <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">
+                    Rima Kalita
+                  </span>
+                </h1>
+
+                <p className="text-2xl md:text-3xl font-bold text-slate-200">
+                  Full Stack Developer <span className="text-cyan-400">&</span> Creative Designer
+                </p>
+
+                <p className="text-lg text-slate-400 max-w-xl leading-relaxed">
+                  Crafting beautiful digital experiences through code and design. From scalable web applications to brand identities that captivate.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-4 pt-4">
+                <button
+                  onClick={() => scrollToSection('projects')}
+                  className="px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/50 flex items-center gap-2"
+                >
+                  Explore Work <ArrowUpRight size={20} />
+                </button>
+                <button
+                  onClick={() => scrollToSection('contact')}
+                  className="px-8 py-4 border-2 border-slate-500 hover:border-cyan-400 rounded-lg font-semibold transition-all duration-300 text-slate-300 hover:text-cyan-400"
+                >
+                  Get In Touch
+                </button>
+              </div>
+
+              <div className="flex gap-6 pt-4">
+                {[{ icon: Github, link: 'https://github.com/Rima-Kalita' },
+                  { icon: Linkedin, link: 'https://linkedin.com/in/rima-kalita-241414221' },
+                  { icon: Mail, link: 'mailto:rimakalita345@gmail.com' }].map((item, idx) => (
+                  <a
+                    key={idx}
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-3 rounded-full border border-slate-600 hover:border-cyan-400 hover:bg-cyan-400/10 transition-all duration-300"
+                  >
+                    <item.icon size={24} />
+                  </a>
+                ))}
               </div>
             </div>
 
-            {/* Main Heading */}
-            <div className="space-y-4">
-              <h1 className="text-6xl md:text-7xl font-black leading-tight">
-                <span className="bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-                  Full Stack
-                </span>
-                <br />
-                <span className="text-white">Developer</span>
-              </h1>
-              <p className="text-xl text-slate-400 leading-relaxed max-w-lg">
-                Building scalable systems with MERN stack. Passionate about distributed systems, real-time applications, and interview prep. Creator of "Unscripted with Rim".
-              </p>
-            </div>
-
-            {/* Stats Row */}
-            <div className="grid grid-cols-2 gap-4 max-w-md">
-              {stats.map((stat, idx) => (
-                <div key={idx} className="bg-gradient-to-br from-slate-800/50 to-slate-700/50 border border-slate-700/50 rounded-xl p-4 backdrop-blur-sm hover:border-blue-500/50 transition-all duration-300">
-                  <div className="text-3xl font-bold mb-1">{stat.value}</div>
-                  <div className="text-xs text-slate-400 font-medium">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap gap-4 pt-4">
-              <button
-                onClick={() => scrollToSection('projects')}
-                className="group bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 px-8 py-3 rounded-lg font-semibold transition-all duration-300 flex items-center gap-2 shadow-lg hover:shadow-blue-500/50"
-              >
-                View Projects
-                <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-              </button>
-              <button
-                onClick={() => scrollToSection('contact')}
-                className="border-2 border-blue-500/50 text-blue-300 hover:bg-blue-500/10 px-8 py-3 rounded-lg font-semibold transition-all duration-300"
-              >
-                Get in Touch
-              </button>
-            </div>
-
-            {/* Social Links */}
-            <div className="flex gap-4 pt-4">
-              {socials.map((social, idx) => {
-                const Icon = social.icon;
-                return (
-                  <a
-                    key={idx}
-                    href={social.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group w-12 h-12 bg-gradient-to-br from-slate-800/50 to-slate-700/50 border border-slate-700/50 rounded-lg flex items-center justify-center hover:border-blue-500/50 hover:from-blue-500/20 transition-all duration-300"
-                    title={social.label}
-                  >
-                    <Icon size={20} className="text-slate-400 group-hover:text-blue-400 transition-colors" />
-                  </a>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Right Side - 3D Visual */}
-          <div className="hidden lg:block relative h-full min-h-96">
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-purple-500/10 rounded-3xl border border-slate-700/50 backdrop-blur-sm"></div>
-            
-            {/* Floating Cards */}
-            <div className="absolute top-10 left-10 bg-gradient-to-br from-slate-800/80 to-slate-700/50 border border-slate-700/50 rounded-2xl p-6 backdrop-blur-md w-64 shadow-2xl transform hover:scale-105 transition-transform duration-300" style={{ transform: `translateY(${scrollY * 0.1}px)` }}>
-              <div className="text-4xl mb-3">💻</div>
-              <h3 className="font-bold text-white mb-2">MERN Stack</h3>
-              <p className="text-sm text-slate-400">React, Node.js, MongoDB, Express</p>
-            </div>
-
-            <div className="absolute bottom-20 right-10 bg-gradient-to-br from-slate-800/80 to-slate-700/50 border border-slate-700/50 rounded-2xl p-6 backdrop-blur-md w-64 shadow-2xl transform hover:scale-105 transition-transform duration-300" style={{ transform: `translateY(${-scrollY * 0.1}px)` }}>
-              <div className="text-4xl mb-3">⚡</div>
-              <h3 className="font-bold text-white mb-2">System Design</h3>
-              <p className="text-sm text-slate-400">Distributed Systems, Scalability, Optimization</p>
-            </div>
-
-            <div className="absolute top-1/2 right-5 bg-gradient-to-br from-slate-800/80 to-slate-700/50 border border-slate-700/50 rounded-2xl p-6 backdrop-blur-md w-64 shadow-2xl transform hover:scale-105 transition-transform duration-300" style={{ transform: `translateY(${scrollY * 0.05}px)` }}>
-              <div className="text-4xl mb-3">🎯</div>
-              <h3 className="font-bold text-white mb-2">SDE1 Ready</h3>
-              <p className="text-sm text-slate-400">Interview prep & DSA optimization</p>
+            {/* Profile photo replaces the emoji placeholder card */}
+            <div className="hidden md:block relative h-96">
+              <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 rounded-3xl blur-2xl"></div>
+              <div className="absolute inset-0 rounded-3xl border border-slate-700/50 overflow-hidden">
+                <ImageTile src={profilePhoto} icon="✨" alt="Rima Kalita" />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* About Section */}
-      <section id="about" className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-800/50">
-        <h2 className="text-5xl font-black mb-12 bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">About Me</h2>
-        
-        <div className="grid lg:grid-cols-3 gap-8">
-          {/* Main About */}
-          <div className="lg:col-span-2 space-y-6">
-            <div className="bg-gradient-to-br from-slate-800/50 to-slate-700/50 border border-slate-700/50 rounded-2xl p-8 backdrop-blur-sm hover:border-blue-500/30 transition-all duration-300">
-              <h3 className="text-2xl font-bold text-white mb-4">Full Stack Developer & Content Creator</h3>
-              <p className="text-slate-300 leading-relaxed mb-4">
-                I'm a 2nd year MCA student at C-DAC Noida with a passion for building scalable, high-performance applications. With a strong foundation in data structures, algorithms, and distributed systems, I focus on crafting robust backend solutions and intuitive frontend experiences.
+      <section id="about" className="py-32 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-5xl font-black mb-16 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">About Me</h2>
+
+          <div className="grid md:grid-cols-2 gap-12">
+            <div className="space-y-6">
+              <p className="text-lg text-slate-300 leading-relaxed">
+                I'm <span className="font-bold text-cyan-400">Rima Kalita</span>, an MCA student at C-DAC Noida with a multidisciplinary approach to digital creation. I seamlessly blend full-stack development with graphic design to deliver complete digital solutions.
               </p>
-              <p className="text-slate-300 leading-relaxed mb-4">
-                Beyond coding, I run <span className="text-blue-300 font-semibold">"Unscripted with Rim"</span> on YouTube and Instagram, sharing authentic, bilingual content about tech, placements, and everyday life.
+              <p className="text-lg text-slate-300 leading-relaxed">
+                My journey spans from building scalable web applications to crafting compelling brand identities. I believe great products require both technical excellence and thoughtful design.
               </p>
-              <p className="text-slate-300 leading-relaxed">
-                Currently preparing for the SDE1 role by mastering DSA, system design, and building real-world MERN applications that solve actual problems.
-              </p>
+              <div className="grid grid-cols-2 gap-4 pt-4">
+                <div className="p-4 bg-gradient-to-br from-slate-800 to-slate-900 rounded-lg border border-slate-700">
+                  <p className="text-sm text-slate-400">Education</p>
+                  <p className="text-lg font-bold mt-2">MCA - 8.25 CGPA</p>
+                </div>
+                <div className="p-4 bg-gradient-to-br from-slate-800 to-slate-900 rounded-lg border border-slate-700">
+                  <p className="text-sm text-slate-400">Focus</p>
+                  <p className="text-lg font-bold mt-2">DSA & System Design</p>
+                </div>
+              </div>
             </div>
 
-            {/* Current Focus */}
-            <div className="grid sm:grid-cols-2 gap-4">
-              {[
-                { icon: Zap, title: 'Current Focus', items: ['DSA Practice', 'Interview Prep', 'MERN Stack', 'System Design'] },
-                { icon: Award, title: 'Target Role', items: ['SDE1 Position', 'FAANG/MAANG', 'Startup Scale-ups', 'High Growth'] },
-              ].map((block, idx) => {
-                const Icon = block.icon;
-                return (
-                  <div key={idx} className="bg-gradient-to-br from-slate-800/50 to-slate-700/50 border border-slate-700/50 rounded-xl p-6 backdrop-blur-sm">
-                    <div className="flex items-center gap-3 mb-4">
-                      <Icon className="text-blue-400" size={24} />
-                      <h4 className="font-bold text-white">{block.title}</h4>
-                    </div>
-                    <ul className="space-y-2">
-                      {block.items.map((item, i) => (
-                        <li key={i} className="text-sm text-slate-300 flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 bg-blue-400 rounded-full"></span>
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                );
-              })}
+            <div className="space-y-6">
+              <div className="p-6 bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl border border-cyan-500/20 backdrop-blur-sm">
+                <p className="text-sm text-cyan-400 font-semibold uppercase mb-3">Key Strengths</p>
+                <ul className="space-y-3">
+                  {['Full-Stack MERN Development', 'UI/UX & Branding', 'Performance Optimization', 'Problem Solving'].map((item, i) => (
+                    <li key={i} className="flex items-center gap-3 text-slate-300">
+                      <span className="w-2 h-2 bg-cyan-400 rounded-full"></span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="p-6 bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl border border-blue-500/20 backdrop-blur-sm">
+                <p className="text-sm text-blue-400 font-semibold uppercase mb-3">Currently</p>
+                <p className="text-slate-300">Actively pursuing SDE1 roles while maintaining my graphic design portfolio. Open to collaborative projects that blend code and creativity.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Design Works Section */}
+      <section id="design" className="py-32 relative bg-gradient-to-b from-transparent via-cyan-500/5 to-transparent">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-5xl font-black mb-16 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Design Works</h2>
+
+          <div className="space-y-8">
+            <div className="p-8 bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl border border-slate-700/50 backdrop-blur-sm">
+              <div className="flex items-center gap-4 mb-6">
+                <span className="text-4xl">🎨</span>
+                <div>
+                  <h3 className="text-2xl font-bold">Freelance Graphic Designer</h3>
+                  <p className="text-cyan-400 font-semibold">Self-Employed | Jan 2023 - Dec 2024</p>
+                </div>
+              </div>
+              <p className="text-slate-400 mb-4">Currently Inactive • Available for Projects</p>
+
+              <div className="space-y-3 mb-6">
+                <p className="text-slate-300">✓ Created 15+ professional logo designs and brand identities</p>
+                <p className="text-slate-300">✓ Specialized in startup branding and visual identity systems</p>
+                <p className="text-slate-300">✓ Expertise in cohesive design strategies across multiple platforms</p>
+              </div>
             </div>
           </div>
 
-          {/* Education & Certifications */}
-          <div className="space-y-6">
-            {/* Education */}
-            <div className="bg-gradient-to-br from-slate-800/50 to-slate-700/50 border border-slate-700/50 rounded-2xl p-6 backdrop-blur-sm">
-              <h4 className="font-bold text-white mb-4 flex items-center gap-2">
-                <span className="text-2xl">📚</span> Education
-              </h4>
-              <div className="space-y-4">
-                <div>
-                  <p className="text-blue-300 font-semibold">MCA (2nd Year)</p>
-                  <p className="text-slate-400 text-sm">C-DAC Noida</p>
-                  <p className="text-slate-300 font-bold mt-1">1st Year CGPA: 8.24</p>
-                </div>
-                <div className="border-t border-slate-700 pt-4">
-                  <p className="text-blue-300 font-semibold">BCA</p>
-                  <p className="text-slate-400 text-sm">Handique Girls' College, Guwahati</p>
-                  <p className="text-slate-300 font-bold mt-1">CGPA: 7.8</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Certifications */}
-            <div className="bg-gradient-to-br from-slate-800/50 to-slate-700/50 border border-slate-700/50 rounded-2xl p-6 backdrop-blur-sm">
-              <h4 className="font-bold text-white mb-4 flex items-center gap-2">
-                <span className="text-2xl">🏆</span> Achievements
-              </h4>
-              <div className="space-y-3">
-                {certifications.map((cert, idx) => (
-                  <div key={idx} className="border-l-2 border-blue-500 pl-3 py-1">
-                    <p className="text-slate-300 font-semibold text-sm">{cert.title}</p>
-                    <p className="text-slate-400 text-xs">{cert.org}</p>
+          <div className="mt-16">
+            <h3 className="text-2xl font-bold mb-8 text-slate-200">Featured Design Projects</h3>
+            <div className="grid md:grid-cols-3 gap-6">
+              {designWorks.map((work, idx) => (
+                <div
+                  key={idx}
+                  className="group cursor-pointer"
+                  onClick={() => setLightboxItem(work)}
+                >
+                  <div className="relative rounded-xl overflow-hidden border border-slate-700 hover:border-cyan-400 transition-all duration-300 aspect-square">
+                    <div className="w-full h-full group-hover:scale-105 transition-transform duration-300">
+                      <ImageTile src={work.image} icon={work.icon} alt={work.title} />
+                    </div>
                   </div>
-                ))}
-              </div>
+                  <p className="mt-3 font-semibold text-slate-300">{work.title}</p>
+                  <p className="text-sm text-cyan-400 font-semibold">{work.category}</p>
+                </div>
+              ))}
             </div>
+            <p className="mt-6 text-sm text-slate-500">
+              Have more pieces to add? Drop the file in <code className="text-cyan-400">public/design-works/</code> and add one line to the <code className="text-cyan-400">designWorks</code> array at the top of this file.
+            </p>
           </div>
         </div>
       </section>
 
       {/* Projects Section */}
-      <section id="projects" className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-800/50">
-        <h2 className="text-5xl font-black mb-12 bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">Featured Projects</h2>
+      <section id="projects" className="py-32 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-5xl font-black mb-16 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Web Projects</h2>
 
-        <div className="grid lg:grid-cols-3 gap-8">
-          {projects.map((project, idx) => (
-            <div
-              key={idx}
-              className="group relative bg-gradient-to-br from-slate-800/50 to-slate-700/50 border border-slate-700/50 rounded-2xl overflow-hidden backdrop-blur-sm hover:border-blue-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-blue-500/20"
-            >
-              {/* Gradient Background on Hover */}
-              <div className={`absolute inset-0 bg-gradient-to-br ${project.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}></div>
+          <div className="space-y-6">
+            {projects.map((project, idx) => (
+              <div key={idx} className="group">
+                <div className="p-8 bg-gradient-to-br from-slate-800/30 to-slate-900/30 rounded-2xl border border-slate-700/50 hover:border-cyan-500/50 backdrop-blur-sm transition-all duration-300">
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="flex items-start gap-4">
+                      <span className="text-4xl">{project.icon}</span>
+                      <div>
+                        <h3 className="text-2xl font-bold">{project.title}</h3>
+                        <p className="text-cyan-400 text-sm font-semibold">{project.subtitle}</p>
+                      </div>
+                    </div>
+                  </div>
 
-              <div className="relative p-8 h-full flex flex-col">
-                {/* Header */}
-                <div className="mb-6">
-                  <div className="text-5xl mb-3">{project.icon}</div>
-                  <h3 className="text-2xl font-bold text-white mb-1">{project.title}</h3>
-                  <p className="text-blue-400 text-sm font-semibold">{project.subtitle}</p>
-                </div>
+                  <p className="text-slate-300 mb-4">{project.description}</p>
 
-                {/* Description */}
-                <p className="text-slate-300 text-sm mb-6 leading-relaxed flex-grow">
-                  {project.description}
-                </p>
-
-                {/* Metrics */}
-                <div className="bg-slate-900/50 rounded-lg px-4 py-3 mb-6 border border-slate-700/50">
-                  <p className="text-xs text-slate-400 font-semibold">{project.metrics}</p>
-                </div>
-
-                {/* Tech Stack */}
-                <div className="mb-6">
-                  <p className="text-xs text-slate-400 font-semibold mb-3 uppercase">Tech Stack</p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tech.map((t, i) => (
-                      <span key={i} className={`bg-gradient-to-r ${project.color} text-white px-3 py-1 rounded-full text-xs font-medium bg-opacity-20 border border-slate-700/50`}>
-                        {t}
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {project.techStack.map((tech, i) => (
+                      <span key={i} className="px-3 py-1 bg-cyan-500/20 border border-cyan-500/50 rounded-full text-xs font-semibold text-cyan-300">
+                        {tech}
                       </span>
                     ))}
                   </div>
-                </div>
 
-                {/* Features */}
-                <div className="mb-6">
-                  <p className="text-xs text-slate-400 font-semibold mb-3 uppercase">Key Features</p>
-                  <ul className="space-y-2">
-                    {project.features.map((feature, i) => (
-                      <li key={i} className="text-xs text-slate-300 flex items-start gap-2">
-                        <span className="text-blue-400 mt-0.5">✓</span>
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Links */}
-                <div className="flex gap-3 pt-6 border-t border-slate-700">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 bg-blue-500/20 hover:bg-blue-500/30 border border-blue-500/50 text-blue-300 hover:text-blue-200 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2"
-                  >
-                    <Github size={16} /> Code
-                  </a>
-                  <a
-                    href="#"
-                    className="flex-1 bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/50 text-purple-300 hover:text-purple-200 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2"
-                  >
-                    <ExternalLink size={16} /> Demo
-                  </a>
+                  <div className="flex gap-4">
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="px-6 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-sm font-semibold transition-colors">
+                      GitHub
+                    </a>
+                    {project.live !== '#' && (
+                      <a href={project.live} target="_blank" rel="noopener noreferrer" className="px-6 py-2 bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/50 rounded-lg text-sm font-semibold text-cyan-300 transition-colors">
+                        Live Demo
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Skills Section */}
-      <section id="skills" className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-800/50">
-        <h2 className="text-5xl font-black mb-12 bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">Skills & Expertise</h2>
+      <section id="skills" className="py-32 relative bg-gradient-to-b from-transparent via-blue-500/5 to-transparent">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-5xl font-black mb-16 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Skills & Expertise</h2>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {Object.entries(skills).map(([category, items]) => (
-            <div
-              key={category}
-              className="group bg-gradient-to-br from-slate-800/50 to-slate-700/50 border border-slate-700/50 rounded-xl p-6 backdrop-blur-sm hover:border-blue-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/20"
-            >
-              <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                <span className="w-2 h-2 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full"></span>
-                {category}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {items.map((skill, idx) => (
-                  <span
-                    key={idx}
-                    className="bg-slate-700/50 hover:bg-blue-500/30 text-slate-200 hover:text-blue-200 px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-300 border border-slate-600/50 hover:border-blue-500/50"
-                  >
-                    {skill}
-                  </span>
-                ))}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {Object.entries(skills).map(([category, items]) => (
+              <div key={category} className="p-6 bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-xl border border-slate-700/50 hover:border-cyan-500/50 transition-all duration-300">
+                <h3 className="text-lg font-bold text-cyan-400 mb-4">{category}</h3>
+                <div className="space-y-2">
+                  {items.map((skill, i) => (
+                    <p key={i} className="text-sm text-slate-300 flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full"></span>
+                      {skill}
+                    </p>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Experience Section */}
-      <section id="experience" className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-800/50">
-        <h2 className="text-5xl font-black mb-12 bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">Professional Experience</h2>
+      <section id="experience" className="py-32 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-5xl font-black mb-16 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Experience</h2>
 
-        <div className="space-y-6">
-          {experience.map((exp, idx) => (
-            <div
-              key={idx}
-              className="group relative bg-gradient-to-r from-slate-800/50 to-slate-700/50 border border-slate-700/50 rounded-xl overflow-hidden backdrop-blur-sm hover:border-blue-500/30 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/20"
-            >
-              <div className="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-blue-500 to-purple-500 group-hover:w-2 transition-all duration-300"></div>
-
-              <div className="p-8">
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
-                  <div>
-                    <h3 className="text-2xl font-bold text-white">{exp.role}</h3>
-                    <p className="text-blue-400 font-semibold mt-1">{exp.company}</p>
+          <div className="space-y-6">
+            {experience.map((exp, idx) => (
+              <div key={idx} className="group">
+                <div className="p-8 bg-gradient-to-br from-slate-800/30 to-slate-900/30 rounded-2xl border border-slate-700/50 hover:border-cyan-500/50 backdrop-blur-sm transition-all duration-300">
+                  <div className="flex items-start gap-4 mb-4">
+                    <span className="text-4xl">{exp.icon}</span>
+                    <div className="flex-1">
+                      <div className="flex items-start justify-between gap-4">
+                        <div>
+                          <h3 className="text-2xl font-bold">{exp.role}</h3>
+                          <p className="text-cyan-400 font-semibold">{exp.company}</p>
+                        </div>
+                        <span className="text-xs bg-slate-700/50 px-3 py-1 rounded-full text-slate-400 whitespace-nowrap">{exp.period}</span>
+                      </div>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span className="px-3 py-1 bg-blue-500/20 border border-blue-500/50 rounded-full text-xs font-semibold text-blue-300">
-                      {exp.type}
-                    </span>
-                    <span className="text-slate-400 text-sm font-medium">{exp.period}</span>
+
+                  <div className="space-y-3">
+                    {exp.achievements.map((achievement, i) => (
+                      <p key={i} className="text-slate-300 flex items-start gap-3">
+                        <span className="text-cyan-400 font-bold mt-1">→</span>
+                        <span>{achievement}</span>
+                      </p>
+                    ))}
                   </div>
                 </div>
-
-                <ul className="space-y-3">
-                  {exp.highlights.map((highlight, i) => (
-                    <li key={i} className="flex items-start gap-3 text-slate-300">
-                      <span className="text-blue-400 font-bold mt-1">→</span>
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Certificates Section */}
+      <section id="certificates" className="py-32 relative bg-gradient-to-b from-transparent via-purple-500/5 to-transparent">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-5xl font-black mb-16 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Certifications</h2>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {certifications.map((cert, idx) => (
+              <div key={idx} className="group bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-xl border border-slate-700/50 hover:border-cyan-500/50 backdrop-blur-sm transition-all duration-300 overflow-hidden">
+                <button
+                  onClick={() => setLightboxItem(cert)}
+                  className="block w-full aspect-[4/3] overflow-hidden"
+                >
+                  <ImageTile src={cert.image} icon={cert.icon} alt={cert.title} className="group-hover:scale-105 transition-transform duration-300" />
+                </button>
+                <div className="p-6">
+                  <h3 className="text-lg font-bold text-white mb-1">{cert.title}</h3>
+                  <p className="text-cyan-400 text-sm font-semibold mb-2">{cert.subtitle}</p>
+                  <p className="text-xs text-slate-400 mb-4">{cert.date}</p>
+                  <a
+                    href={cert.image}
+                    download
+                    onClick={(e) => e.stopPropagation()}
+                    className="flex items-center justify-center gap-2 text-xs bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/50 rounded-lg py-2 text-cyan-300 font-semibold transition-colors"
+                  >
+                    <Download size={14} /> Download
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery Section — volunteering / events / other photos you post */}
+      <section id="gallery" className="py-32 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-5xl font-black mb-4 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Gallery</h2>
+          <p className="text-slate-400 mb-16">Moments beyond the code — events, volunteering, and everything else worth sharing.</p>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {gallery.map((item, idx) => (
+              <div
+                key={idx}
+                className="group cursor-pointer"
+                onClick={() => setLightboxItem(item)}
+              >
+                <div className="relative rounded-xl overflow-hidden border border-slate-700 hover:border-cyan-400 transition-all duration-300 aspect-[4/3]">
+                  <div className="w-full h-full group-hover:scale-105 transition-transform duration-300">
+                    <ImageTile src={item.image} icon={item.icon} alt={item.title} />
+                  </div>
+                </div>
+                <p className="mt-3 font-semibold text-slate-300">{item.title}</p>
+                <p className="text-sm text-cyan-400 font-semibold">{item.subtitle}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-sm text-slate-500">
+            To add more, drop the photo in <code className="text-cyan-400">public/images/</code> and add one line to the <code className="text-cyan-400">gallery</code> array at the top of this file.
+          </p>
         </div>
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-800/50">
-        <h2 className="text-5xl font-black mb-12 bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">Let's Connect</h2>
+      <section id="contact" className="py-32 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-5xl font-black mb-16 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Get In Touch</h2>
 
-        <div className="grid lg:grid-cols-2 gap-12">
-          {/* Contact Info */}
-          <div className="space-y-8">
-            <p className="text-slate-300 text-lg leading-relaxed">
-              Open to discussing SDE1 opportunities, collaboration on projects, or just connecting with fellow developers. Let's build something amazing together!
-            </p>
+          <div className="grid md:grid-cols-2 gap-12">
+            <div className="space-y-6">
+              <p className="text-xl text-slate-300 leading-relaxed">
+                Let's create something amazing together. Whether it's a web application or a design project, I'm ready to collaborate.
+              </p>
 
-            {/* Quick Links */}
-            <div className="space-y-4">
-              {socials.map((social, idx) => {
-                const Icon = social.icon;
-                return (
+              <div className="space-y-4">
+                {[
+                  { icon: Mail, text: 'rimakalita345@gmail.com', link: 'mailto:rimakalita345@gmail.com' },
+                  { icon: Github, text: 'github.com/Rima-Kalita', link: 'https://github.com/Rima-Kalita' },
+                  { icon: Linkedin, text: 'linkedin.com/in/rima-kalita', link: 'https://linkedin.com/in/rima-kalita-241414221' }
+                ].map((item, idx) => (
                   <a
                     key={idx}
-                    href={social.link}
+                    href={item.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-4 p-4 bg-gradient-to-br from-slate-800/50 to-slate-700/50 border border-slate-700/50 rounded-xl hover:border-blue-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/20"
+                    className="flex items-center gap-4 p-4 bg-slate-800/50 border border-slate-700 hover:border-cyan-400 rounded-lg transition-all duration-300"
                   >
-                    <div className="p-3 bg-blue-500/20 rounded-lg group-hover:bg-blue-500/30 transition-colors">
-                      <Icon className="text-blue-400" size={24} />
-                    </div>
-                    <div className="flex-1">
-                      <p className="text-slate-300 font-semibold text-sm">{social.label}</p>
-                      <p className="text-slate-400 text-xs">{social.handle}</p>
-                    </div>
-                    <ExternalLink className="text-slate-400 group-hover:text-blue-400 transition-colors" size={18} />
+                    <item.icon size={24} className="text-cyan-400" />
+                    <span className="text-slate-300 hover:text-cyan-400 transition-colors">{item.text}</span>
                   </a>
-                );
-              })}
+                ))}
+              </div>
             </div>
 
-            {/* Direct Email */}
-            <div className="bg-gradient-to-br from-blue-900/20 to-purple-900/20 border border-blue-500/30 rounded-xl p-6">
-              <p className="text-slate-300 text-sm mb-3">📧 Email me directly:</p>
-              <a href="mailto:rimakalita345@gmail.com" className="text-blue-300 font-semibold hover:text-blue-200 transition-colors">
-                rimakalita345@gmail.com
-              </a>
-            </div>
+            <form onSubmit={handleFormSubmit} className="space-y-4">
+              <input
+                type="text"
+                placeholder="Your Name"
+                value={formData.name}
+                onChange={(e) => setFormData({...formData, name: e.target.value})}
+                required
+                className="w-full bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none transition"
+              />
+              <input
+                type="email"
+                placeholder="Your Email"
+                value={formData.email}
+                onChange={(e) => setFormData({...formData, email: e.target.value})}
+                required
+                className="w-full bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none transition"
+              />
+              <textarea
+                placeholder="Your Message"
+                rows="5"
+                value={formData.message}
+                onChange={(e) => setFormData({...formData, message: e.target.value})}
+                required
+                className="w-full bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none transition resize-none"
+              ></textarea>
+              <button
+                type="submit"
+                className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white px-6 py-3 rounded-lg font-bold transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/50"
+              >
+                Send Message
+              </button>
+            </form>
           </div>
-
-          {/* Contact Form */}
-          <form onSubmit={handleFormSubmit} className="space-y-5">
-            <input
-              type="text"
-              name="name"
-              placeholder="Your Name"
-              value={formData.name}
-              onChange={handleFormChange}
-              required
-              className="w-full bg-slate-800/50 border border-slate-700/50 rounded-lg px-5 py-3 text-slate-100 placeholder-slate-500 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 transition-all duration-300"
-            />
-            <input
-              type="email"
-              name="email"
-              placeholder="Your Email"
-              value={formData.email}
-              onChange={handleFormChange}
-              required
-              className="w-full bg-slate-800/50 border border-slate-700/50 rounded-lg px-5 py-3 text-slate-100 placeholder-slate-500 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 transition-all duration-300"
-            />
-            <textarea
-              name="message"
-              placeholder="Your Message"
-              rows="6"
-              value={formData.message}
-              onChange={handleFormChange}
-              required
-              className="w-full bg-slate-800/50 border border-slate-700/50 rounded-lg px-5 py-3 text-slate-100 placeholder-slate-500 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 transition-all duration-300 resize-none"
-            ></textarea>
-            <button
-              type="submit"
-              className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold py-3 rounded-lg transition-all duration-300 shadow-lg hover:shadow-blue-500/50 flex items-center justify-center gap-2"
-            >
-              Send Message
-              <ArrowRight size={20} />
-            </button>
-          </form>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 border-t border-slate-800/50 text-center text-slate-500 text-sm">
-        <p>© 2026 Rima Kalita. Crafted with React + Tailwind CSS. Deployed on Vercel.</p>
-        <p className="mt-2 text-xs">SDE1 Ready | Full Stack Developer | Distributed Systems Enthusiast</p>
+      <footer className="border-t border-slate-800 py-8 text-center text-slate-400">
+        <p>© 2026 Rima Kalita. Full Stack Developer & Graphic Designer.</p>
       </footer>
+
+      {/* Lightbox — click any design work, certificate, or gallery image to view full-size */}
+      {lightboxItem && (
+        <div
+          className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm flex items-center justify-center p-6"
+          onClick={() => setLightboxItem(null)}
+        >
+          <button
+            className="absolute top-6 right-6 p-2 rounded-full border border-slate-600 hover:border-cyan-400 text-slate-300 hover:text-cyan-400 transition-colors"
+            onClick={() => setLightboxItem(null)}
+          >
+            <X size={28} />
+          </button>
+          <div className="max-w-4xl max-h-[85vh] w-full flex flex-col items-center gap-4" onClick={(e) => e.stopPropagation()}>
+            <img
+              src={lightboxItem.image}
+              alt={lightboxItem.title}
+              className="max-h-[75vh] w-auto rounded-xl border border-slate-700 object-contain"
+            />
+            <div className="text-center">
+              <p className="text-lg font-bold text-white">{lightboxItem.title}</p>
+              {lightboxItem.subtitle && <p className="text-cyan-400 text-sm">{lightboxItem.subtitle}</p>}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
