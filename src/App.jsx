@@ -6,6 +6,7 @@ export default function ModernRimaPortfolio() {
   const [scrollY, setScrollY] = useState(0);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [lightboxItem, setLightboxItem] = useState(null); // { image, title, subtitle }
+  const [formStatus, setFormStatus] = useState('idle'); // idle | sending | success | error
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
@@ -167,13 +168,31 @@ export default function ModernRimaPortfolio() {
     { icon: '🥉', title: 'CTF Hackathon', subtitle: '3rd Prize Winner', date: 'Jan 2026', image: '/certificates/ctf-hackathon-certificate.jpg' }
   ];
 
-  const handleFormSubmit = (e) => {
+  const handleFormSubmit = async (e) => {
     e.preventDefault();
-    const mailtoLink = `mailto:rimakalita345@gmail.com?subject=Portfolio Contact from ${formData.name}&body=${encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    )}`;
-    window.location.href = mailtoLink;
-    setFormData({ name: '', email: '', message: '' });
+    setFormStatus('sending');
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          access_key: '3afaa10c-f843-40cb-afd2-3653373c95b5',
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          subject: `Portfolio Contact from ${formData.name}`,
+        }),
+      });
+      const result = await response.json();
+      if (result.success) {
+        setFormStatus('success');
+        setFormData({ name: '', email: '', message: '' });
+      } else {
+        setFormStatus('error');
+      }
+    } catch (err) {
+      setFormStatus('error');
+    }
   };
 
   // Reusable image tile: shows the real image, falls back to the emoji
@@ -638,10 +657,18 @@ export default function ModernRimaPortfolio() {
               ></textarea>
               <button
                 type="submit"
-                className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white px-6 py-3 rounded-lg font-bold transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/50"
+                disabled={formStatus === 'sending'}
+                className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 disabled:opacity-60 disabled:cursor-not-allowed text-white px-6 py-3 rounded-lg font-bold transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/50"
               >
-                Send Message
+                {formStatus === 'sending' ? 'Sending...' : 'Send Message'}
               </button>
+
+              {formStatus === 'success' && (
+                <p className="text-center text-cyan-400 font-semibold">✅ Message sent! I'll get back to you soon.</p>
+              )}
+              {formStatus === 'error' && (
+                <p className="text-center text-red-400 font-semibold">Something went wrong. Please try emailing me directly at rimakalita345@gmail.com.</p>
+              )}
             </form>
           </div>
         </div>
